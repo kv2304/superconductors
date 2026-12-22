@@ -1,3 +1,3 @@
-# ml-superconductors
+# superconductors
 
 Predicting superconducting temperatures from chemical formulas.
