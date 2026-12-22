@@ -1,0 +1,15 @@
+[project]
+name = "ml-superconductors"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pandas", "pymatgen"]
+
+[project.optional-dependencies]
+dev = ["jupyter", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
