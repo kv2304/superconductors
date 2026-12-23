@@ -3,13 +3,28 @@
 from pymatgen.core import Composition
 
 HIGH_PRESSURE = ["H2S1"]
-MISTYPED = ["Pr185Ce0.15Cu1O4", "La1.85Sr0.15Cu98Ni0.02O4"]
+MISTYPED = [
+    "Pr185Ce0.15Cu1O4",
+    "La1.85Sr0.15Cu98Ni0.02O4",
+    "Hg0.8Mo0.2Sr2Y0.6Ca0.4Ca2O6",
+    "Hg0.8Mo0.2Sr2Y0.5Ca0.5Ca2O6",
+    "Hg0.8Mo0.2Sr2Y0.35Ca0.65Ca2O6",
+    "Y0.8Pr0.2Ba23O7.6",
+    "Nd1Ba1.9La0.1O6.86",
+    "Nd1Ba1.8La0.2O6.81",
+    "Nd1Ba1.7La0.3O6.77",
+    "Nd1Ba1.65La0.35O6.69",
+    "Nd1Ba1.6La0.4O6.68",
+    "Nd1.3Ba1.3Sr0.4O6.828",
+]
+RETRACTED = ["H1Br3C61", "H1Cl3C61"]
+NOT_BULK = ["Na0.05W1O3", "H1W1O3"]
 UNKNOWN_OXYGEN = r"O(?![0-9a-z.])"
 
 
 def drop_unusable(table):
-    """Remove high-pressure results, mistyped formulas and unknown oxygen contents."""
-    unusable = table["formula"].isin(HIGH_PRESSURE + MISTYPED)
+    """Remove high-pressure, retracted, surface-only and mistyped rows and unknown oxygen contents."""
+    unusable = table["formula"].isin(HIGH_PRESSURE + MISTYPED + RETRACTED + NOT_BULK)
     unusable |= table["formula"].str.contains(UNKNOWN_OXYGEN)
     return table[~unusable].reset_index(drop=True)
 
