@@ -1,0 +1,5 @@
+model,split,tested,r2,rmse_K,mae_K,inner_rmse_K
+ridge,random,10931,0.732,16.3,11.79,16.61
+ridge,grouped,10931,0.64,18.9,13.5,18.16
+ridge,cuprates out,4827,-1.714,50.25,41.84,7.66
+ridge,iron out,971,-0.431,14.39,11.58,19.54

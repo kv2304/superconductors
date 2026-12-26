@@ -2,10 +2,10 @@
 name = "superconductors"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["numpy", "pandas", "pymatgen", "scikit-learn"]
+dependencies = ["matplotlib", "numpy", "pandas", "pymatgen", "scikit-learn"]
 
 [project.optional-dependencies]
-dev = ["jupyter", "matplotlib", "pytest"]
+dev = ["jupyter", "pytest"]
 
 [build-system]
 requires = ["setuptools>=61"]
