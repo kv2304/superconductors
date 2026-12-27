@@ -2,6 +2,7 @@ jupyter
 lightgbm
 matplotlib
 numpy
+optuna
 pandas
 pymatgen
 pytest
