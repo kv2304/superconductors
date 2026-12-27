@@ -6,6 +6,7 @@ from sklearn.preprocessing import StandardScaler
 
 from superconductors.models.baselines import NearestNeighbour, Ridge
 from superconductors.models.boosting import lightgbm, xgboost
+from superconductors.models.gp import GP
 from superconductors.models.hurdle import Hurdle
 from superconductors.models.mlp import MLP
 
@@ -22,4 +23,5 @@ MODELS = {
     "lightgbm": (pipeline(lightgbm()), {"lgbmregressor__num_leaves": [15, 63]}),
     "hurdle": (pipeline(Hurdle()), {"hurdle__cutoff": [10, 20, 30]}),
     "mlp": (pipeline(MLP()), {"mlp__weight_decay": [0.01, 0.3]}),
+    "gp": (pipeline(GP()), {"gp__length": [5, 15], "gp__noise": [0.03, 0.1]}),
 }
