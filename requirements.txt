@@ -6,4 +6,5 @@ pandas
 pymatgen
 pytest
 scikit-learn
+torch
 xgboost
