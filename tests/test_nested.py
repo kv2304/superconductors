@@ -6,7 +6,7 @@ import pytest
 from sklearn.base import BaseEstimator, RegressorMixin
 
 from superconductors.validation.class_out import main_elements
-from superconductors.validation.nested import SPLITS, nested
+from superconductors.validation.nested import SPLITS, grid_search, nested
 
 METALS = ["Nb", "V", "Ta", "Ti", "Zr", "Mo", "Re", "W", "Hf", "Ru"]
 formulas = [f"{rare}1Ba2Cu3O{x}" for rare in ["Y", "Nd", "Sm", "Eu", "Gd", "Dy", "Ho", "Er"] for x in (6.8, 7)]
@@ -38,7 +38,7 @@ class Recorder(RegressorMixin, BaseEstimator):
 def test_settings_never_see_outer_test(name):
     fits.clear()
     outer, inner = SPLITS[name]
-    predictions, settings = nested(Recorder(), {"setting": [0, 1]}, table, ["x"], outer, inner)
+    predictions, settings = nested(grid_search(Recorder(), {"setting": [0, 1]}), table, ["x"], outer, inner)
     folds = list(outer(table))
     assert len(settings) == len(folds)
     calls = len(fits) // len(folds)

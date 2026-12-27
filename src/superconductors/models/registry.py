@@ -1,0 +1,18 @@
+"""Every model with its preprocessing and a small grid of settings."""
+
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from superconductors.models.baselines import NearestNeighbour, Ridge
+
+
+def pipeline(model):
+    """Return the model after filling gaps and scaling, both learned from the training part."""
+    return make_pipeline(SimpleImputer(), StandardScaler(), model)
+
+
+MODELS = {
+    "ridge": (pipeline(Ridge()), {"ridge__alpha": [0.001, 0.01, 0.1, 1, 10, 100, 1000]}),
+    "neighbour": (pipeline(NearestNeighbour()), {"nearestneighbour__k": [1, 2, 5, 10, 20, 50]}),
+}
