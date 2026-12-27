@@ -1,7 +1,9 @@
 jupyter
+lightgbm
 matplotlib
 numpy
 pandas
 pymatgen
 pytest
 scikit-learn
+xgboost

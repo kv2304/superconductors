@@ -5,6 +5,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from superconductors.models.baselines import NearestNeighbour, Ridge
+from superconductors.models.boosting import lightgbm, xgboost
 
 
 def pipeline(model):
@@ -15,4 +16,6 @@ def pipeline(model):
 MODELS = {
     "ridge": (pipeline(Ridge()), {"ridge__alpha": [0.001, 0.01, 0.1, 1, 10, 100, 1000]}),
     "neighbour": (pipeline(NearestNeighbour()), {"nearestneighbour__k": [1, 2, 5, 10, 20, 50]}),
+    "xgboost": (pipeline(xgboost()), {"xgbregressor__max_depth": [4, 8]}),
+    "lightgbm": (pipeline(lightgbm()), {"lgbmregressor__num_leaves": [15, 63]}),
 }
