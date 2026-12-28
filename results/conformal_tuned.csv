@@ -1,0 +1,29 @@
+model,split,coverage,coverage_low,coverage_high,median_width_K
+ridge,random,0.899,0.885,0.911,37.922
+ridge,grouped,0.898,0.858,0.928,40.488
+ridge,cuprates out,0.2,0.152,0.279,29.814
+ridge,iron out,0.7,0.6,0.782,20.285
+neighbour,random,0.902,0.892,0.909,23.15
+neighbour,grouped,0.895,0.845,0.928,33.801
+neighbour,cuprates out,0.395,0.28,0.563,35.8
+neighbour,iron out,0.147,0.11,0.187,6.222
+xgboost,random,0.901,0.892,0.91,20.413
+xgboost,grouped,0.901,0.847,0.933,29.157
+xgboost,cuprates out,0.371,0.275,0.499,31.599
+xgboost,iron out,0.228,0.17,0.295,9.91
+lightgbm,random,0.9,0.89,0.909,20.309
+lightgbm,grouped,0.897,0.845,0.93,30.242
+lightgbm,cuprates out,0.366,0.268,0.494,31.819
+lightgbm,iron out,0.243,0.188,0.299,10.383
+hurdle,random,0.9,0.89,0.908,18.903
+hurdle,grouped,0.899,0.852,0.928,29.623
+hurdle,cuprates out,0.174,0.113,0.264,14.473
+hurdle,iron out,0.146,0.112,0.187,5.606
+mlp,random,0.9,0.89,0.909,23.72
+mlp,grouped,0.891,0.845,0.92,29.1
+mlp,cuprates out,0.346,0.264,0.467,31.202
+mlp,iron out,0.254,0.201,0.316,11.582
+gp,random,0.9,0.891,0.908,23.454
+gp,grouped,0.896,0.852,0.925,31.275
+gp,cuprates out,0.394,0.283,0.557,36.919
+gp,iron out,0.299,0.23,0.375,7.118

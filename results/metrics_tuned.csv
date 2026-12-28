@@ -1,0 +1,17 @@
+model,split,tested,r2,rmse_K,mae_K,inner_rmse_K
+xgboost,random,10931.0,0.932,8.24,4.63,8.66
+xgboost,grouped,10931.0,0.765,15.27,9.22,14.13
+xgboost,cuprates out,4827.0,-0.494,37.28,29.22,5.26
+xgboost,iron out,971.0,-1.532,19.14,15.25,14.6
+lightgbm,random,10931.0,0.932,8.19,4.67,8.63
+lightgbm,grouped,10931.0,0.77,15.1,9.2,14.18
+lightgbm,cuprates out,4827.0,-0.665,39.35,30.88,5.22
+lightgbm,iron out,971.0,-1.508,19.05,15.14,14.77
+hurdle,random,10931.0,0.932,8.2,4.5,8.62
+hurdle,grouped,10931.0,0.792,14.35,8.64,13.89
+hurdle,cuprates out,4827.0,-1.59,49.09,40.39,5.12
+hurdle,iron out,971.0,-1.762,19.99,16.27,14.31
+mlp,random,10931.0,0.903,9.79,5.96,10.07
+mlp,grouped,10931.0,0.775,14.94,9.35,14.58
+mlp,cuprates out,4827.0,-0.301,34.79,27.92,5.35
+mlp,iron out,971.0,-1.423,18.73,14.88,15.04

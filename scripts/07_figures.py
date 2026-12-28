@@ -1,4 +1,4 @@
-"""Draw the headline figure from the saved results."""
+"""Draw the README figure from the saved results."""
 
 import argparse
 from pathlib import Path
@@ -16,4 +16,4 @@ args = parser.parse_args()
 suffix = "_tuned" if args.tuned else ""
 scores = pd.read_csv(RESULTS / f"bootstrap{suffix}.csv")
 intervals = pd.read_csv(RESULTS / f"conformal{suffix}.csv")
-headline(scores, intervals).savefig(RESULTS / "figures" / "headline.png", dpi=200)
+headline(scores, intervals).savefig(RESULTS / "figures" / "README.png", dpi=200)
