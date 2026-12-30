@@ -1,0 +1,25 @@
+model,split,features,count,seeds,mae_K,mae_K_min,mae_K_max,change_K,change_K_low,change_K_high
+ridge,random,all,88,1,11.787,11.787,11.787,0.0,0.0,0.0
+ridge,random,generic,81,1,11.849,11.849,11.849,0.062,0.017,0.109
+ridge,random,physics,7,1,17.922,17.922,17.922,6.135,4.672,7.757
+ridge,grouped,all,88,1,13.503,13.503,13.503,0.0,0.0,0.0
+ridge,grouped,generic,81,1,13.539,13.539,13.539,0.036,-0.051,0.116
+ridge,grouped,physics,7,1,18.65,18.65,18.65,5.147,3.401,7.355
+ridge,cuprates out,all,88,1,41.84,41.84,41.84,0.0,0.0,0.0
+ridge,cuprates out,generic,81,1,41.04,41.04,41.04,-0.799,-0.94,-0.609
+ridge,cuprates out,physics,7,1,41.807,41.807,41.807,-0.032,-2.028,1.332
+ridge,iron out,all,88,1,11.58,11.58,11.58,0.0,0.0,0.0
+ridge,iron out,generic,81,1,11.514,11.514,11.514,-0.066,-0.179,0.031
+ridge,iron out,physics,7,1,12.317,12.317,12.317,0.737,-2.067,3.58
+xgboost,random,all,88,5,4.622,4.609,4.63,0.0,0.0,0.0
+xgboost,random,generic,81,5,4.637,4.624,4.651,0.015,-0.015,0.045
+xgboost,random,physics,7,5,6.658,6.636,6.71,2.036,1.686,2.364
+xgboost,grouped,all,88,5,9.168,9.112,9.248,0.0,0.0,0.0
+xgboost,grouped,generic,81,5,9.429,9.361,9.511,0.26,0.097,0.432
+xgboost,grouped,physics,7,5,11.327,11.235,11.422,2.158,1.288,3.123
+xgboost,cuprates out,all,88,5,31.926,31.049,32.878,0.0,0.0,0.0
+xgboost,cuprates out,generic,81,5,31.02,29.693,34.532,-0.906,-2.677,0.958
+xgboost,cuprates out,physics,7,5,40.525,39.351,41.23,8.599,4.629,14.576
+xgboost,iron out,all,88,5,15.067,15.045,15.104,0.0,0.0,0.0
+xgboost,iron out,generic,81,5,15.189,14.505,15.451,0.122,-0.272,0.428
+xgboost,iron out,physics,7,5,14.08,13.632,14.428,-0.987,-1.796,-0.169
