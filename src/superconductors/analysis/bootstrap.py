@@ -14,7 +14,7 @@ def resample(columns, groups, draws=2000, seed=0):
 
 
 def bootstrap(predictions, groups, draws=2000, seed=0):
-    """Return the MAE, RMSE and R² of each resample of the groups."""
+    """Return the MAE, RMSE, and R² of each resample of the groups."""
     truth = predictions["measured"].to_numpy()
     error = predictions["predicted"].to_numpy() - truth
     columns = np.column_stack([np.ones_like(truth), np.abs(error), error**2, truth, truth**2])

@@ -23,7 +23,7 @@ UNKNOWN_OXYGEN = r"O(?![0-9a-z.])"
 
 
 def drop_unusable(table):
-    """Remove high-pressure, retracted, surface-only and mistyped rows and unknown oxygen contents."""
+    """Remove high-pressure, retracted, surface-only, and mistyped rows, and unknown oxygen contents."""
     unusable = table["formula"].isin(HIGH_PRESSURE + MISTYPED + RETRACTED + NOT_BULK)
     unusable |= table["formula"].str.contains(UNKNOWN_OXYGEN)
     return table[~unusable].reset_index(drop=True)

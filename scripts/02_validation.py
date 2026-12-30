@@ -1,4 +1,4 @@
-"""Seal the test set, check for leaked columns and build every split."""
+"""Seal the test set, check for leaked columns, and build every split."""
 
 from pathlib import Path
 

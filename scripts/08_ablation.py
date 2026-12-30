@@ -1,4 +1,4 @@
-"""Train on all, generic and physics-based features, to see what each set adds."""
+"""Train on all, generic, and physics-based features, to see what each set adds."""
 
 import argparse
 from pathlib import Path

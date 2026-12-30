@@ -1,4 +1,4 @@
-"""Parity, residual, headline and calibration plots."""
+"""Parity, residual, headline, and calibration plots."""
 
 import matplotlib.pyplot as plt
 

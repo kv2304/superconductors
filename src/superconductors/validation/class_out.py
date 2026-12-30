@@ -13,7 +13,7 @@ def main_elements(formula):
 
 
 def family(formula):
-    """Return whether a formula is a cuprate, iron-based or neither, ignoring dopants."""
+    """Return whether a formula is a cuprate, iron-based, or neither, ignoring dopants."""
     elements = set(main_elements(formula).split("-"))
     if {"Cu", "O"} <= elements:
         return "cuprate"
