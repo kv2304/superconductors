@@ -1,4 +1,4 @@
-"""Parity, residual and headline plots."""
+"""Parity, residual, headline and calibration plots."""
 
 import matplotlib.pyplot as plt
 
@@ -52,4 +52,15 @@ def headline(scores, intervals, model="xgboost", level=0.9):
     right.set_ylim(0, 1.05)
     left.legend(loc="upper left")
     right.legend(loc="lower left")
+    return fig
+
+
+def calibration_curve(curves, model="xgboost"):
+    """Return a figure of the share of measured Tc inside the interval against the level asked for."""
+    fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+    ax.plot([0, 1], [0, 1], "k--", linewidth=1, label="target")
+    for split, part in curves[curves["model"] == model].groupby("split", sort=False):
+        ax.plot(part["level"], part["coverage"], "o-", markersize=4, label=split)
+    ax.set(xlabel="confidence level", ylabel="share of measured $T_c$ inside the interval", title=model)
+    ax.legend()
     return fig
