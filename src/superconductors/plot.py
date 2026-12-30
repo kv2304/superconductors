@@ -27,6 +27,24 @@ def parity_and_residuals(predictions, title):
     return fig
 
 
+def unseen_families(panels):
+    """Return a figure of predicted against measured Tc, one panel for each title and its predictions."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(10, 3.9), sharex=True, sharey=True, layout="constrained")
+    top = max(predictions[["measured", "predicted"]].max().max() for predictions in panels.values()) + 3
+    for ax, (title, predictions) in zip(axes, panels.items()):
+        families = predictions["formula"].map(family)
+        for name, (label, color) in STYLES.items():
+            part = predictions[families == name]
+            ax.plot(part["measured"], part["predicted"], ".", color=color, markersize=3, alpha=0.4, label=label)
+        ax.plot([0, top], [0, top], "k--", linewidth=1, label="perfect prediction")
+        error = (predictions["predicted"] - predictions["measured"]).abs().mean()
+        ax.set_title(f"{title}\nerror {error:.1f} K", fontsize=11)
+        ax.set(xlabel="measured $T_c$ / K", xlim=(0, top), ylim=(0, top), aspect="equal")
+    axes[0].set_ylabel("predicted $T_c$ / K")
+    axes[-1].legend(markerscale=4, loc="upper left")
+    return fig
+
+
 def headline(scores, intervals, model="xgboost", level=0.9):
     """Return a figure of the error and the interval coverage of every model on each split."""
     splits = list(scores["split"].unique())

@@ -1,19 +1,22 @@
-"""Draw the README figure from the saved results."""
+"""Draw the README figure from the saved predictions."""
 
 import argparse
 from pathlib import Path
 
-import pandas as pd
+from superconductors.analysis.saved import read_predictions
+from superconductors.plot import unseen_families
 
-from superconductors.plot import headline
-
-RESULTS = Path(__file__).resolve().parent.parent / "results"
+ROOT = Path(__file__).resolve().parent.parent
+PANELS = {
+    "grouped": "Every family in training",
+    "cuprates out": "No cuprates in training",
+    "iron out": "No iron-based in training",
+}
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--tuned", action="store_true", help="use the tuned results")
+parser.add_argument("--tuned", action="store_true", help="use the tuned predictions")
 args = parser.parse_args()
 
-suffix = "_tuned" if args.tuned else ""
-scores = pd.read_csv(RESULTS / f"bootstrap{suffix}.csv")
-intervals = pd.read_csv(RESULTS / f"conformal{suffix}.csv")
-headline(scores, intervals).savefig(RESULTS / "figures" / "README.png", dpi=200)
+panels = {title: read_predictions(ROOT / "data" / "processed", "xgboost", split_name, args.tuned)
+          for split_name, title in PANELS.items()}
+unseen_families(panels).savefig(ROOT / "results" / "figures" / "README.png", dpi=200)
